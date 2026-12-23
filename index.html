@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bruno | Software Engineering at UPC</title>
+<meta name="description" content="Bruno is a Software Engineering student at UPC working on C++, web fundamentals, and practical automation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0c;
+  --surface: #111114;
+  --surface-2: #16161a;
+  --border: #222226;
+  --border-strong: #2e2e35;
+  --text: #ededef;
+  --text-dim: #a1a1aa;
+  --muted: #6b6b75;
+  --accent: #34e0a1;
+  --accent-dim: rgba(52, 224, 161, 0.12);
+  --accent-line: rgba(52, 224, 161, 0.35);
+  --radius: 12px;
+  --sans: "Space Grotesk", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+section[id] {
+  scroll-margin-top: 80px;
+}
+
+.wrap {
+  width: min(1140px, 100% - 3rem);
+  margin-inline: auto;
+}
+
+.mono {
+  font-family: var(--mono);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 0.3rem 0.7rem;
+  background: var(--surface);
+  white-space: nowrap;
+}
+
+.pulse {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex: none;
+}
+
+.pulse::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  opacity: 0;
+  animation: ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes ping {
+  0% { transform: scale(0.6); opacity: 0.8; }
+  80%, 100% { transform: scale(2.2); opacity: 0; }
+}
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(10, 10, 12, 0.6);
+  -webkit-backdrop-filter: saturate(140%) blur(14px);
+  backdrop-filter: saturate(140%) blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+
+.brand-mark {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: var(--accent);
+  color: var(--bg);
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-dim);
+  font-size: 0.93rem;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--text);
+}
+
+.nav-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.2rem;
+  border-radius: 9px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #04110c;
+}
+
+.btn-primary:hover {
+  background: #5cf0b8;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.btn-ghost:hover {
+  border-color: var(--accent-line);
+  color: var(--accent);
+}
+
+.btn-sm {
+  padding: 0.5rem 0.9rem;
+  font-size: 0.88rem;
+}
+
+.hero {
+  position: relative;
+  padding-block: clamp(3.5rem, 9vw, 7.5rem) clamp(3rem, 7vw, 5.5rem);
+  isolation: isolate;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 60% 30%, #000 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 60% 30%, #000 30%, transparent 75%);
+  opacity: 0.55;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  top: -10%;
+  right: -10%;
+  width: min(720px, 90vw);
+  height: 520px;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgba(52, 224, 161, 0.14), transparent 70%);
+  pointer-events: none;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+h1 {
+  font-weight: 600;
+  font-size: clamp(2.5rem, 6.2vw, 4.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  margin: 1.5rem 0 1.4rem;
+}
+
+h1 .soft {
+  color: var(--text-dim);
+}
+
+.lead {
+  font-size: clamp(1.02rem, 1.9vw, 1.15rem);
+  color: var(--text-dim);
+  max-width: 52ch;
+  margin: 0 0 2.25rem;
+}
+
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.hero-meta strong {
+  display: block;
+  font-family: var(--mono);
+  font-weight: 500;
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.terminal {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  min-width: 0;
+  box-shadow: 0 30px 80px -40px rgba(52, 224, 161, 0.25);
+}
+
+.term-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.6rem 0.8rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.dots {
+  display: flex;
+  gap: 6px;
+}
+
+.dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--border-strong);
+}
+
+.tabs {
+  display: flex;
+  gap: 0.3rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  max-width: 100%;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  padding: 0.35rem 0.6rem;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.tab:hover {
+  color: var(--text-dim);
+}
+
+.tab[aria-selected="true"] {
+  color: var(--accent);
+  border-color: var(--accent-line);
+  background: var(--accent-dim);
+}
+
+.term-body {
+  padding: 1.25rem 1.25rem 1rem;
+}
+
+.code {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.84rem;
+  line-height: 1.75;
+  color: var(--text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  min-height: 15rem;
+}
+
+.term-output {
+  margin: 0;
+  padding-top: 1rem;
+  margin-top: 1rem;
+  border-top: 1px dashed var(--border-strong);
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  min-height: 4.5rem;
+}
+
+.term-output::before {
+  content: "$ run ";
+  color: var(--accent);
+}
+
+.term-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 1.25rem;
+  border-top: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+
+.tech {
+  border-block: 1px solid var(--border);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.tech-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+
+.tech:hover .tech-track {
+  animation-play-state: paused;
+}
+
+.tech-group {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+
+.tech-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1.05rem 1.6rem;
+  font-family: var(--mono);
+  font-size: 0.92rem;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.tech-item::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  background: var(--accent);
+  border-radius: 1px;
+  opacity: 0.8;
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+section.block {
+  padding-block: clamp(4rem, 9vw, 7rem);
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-bottom: 3rem;
+}
+
+h2 {
+  font-weight: 600;
+  font-size: clamp(2rem, 4.2vw, 2.9rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  margin: 0;
+  max-width: 18ch;
+}
+
+.section-head p {
+  color: var(--text-dim);
+  max-width: 40ch;
+  margin: 0;
+}
+
+.bento {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 1rem;
+}
+
+.card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+  min-width: 0;
+}
+
+.card:hover {
+  border-color: var(--accent-line);
+}
+
+.card-feature {
+  grid-row: span 2;
+  display: flex;
+  flex-direction: column;
+  padding: 2.25rem;
+  background:
+    radial-gradient(120% 80% at 0% 0%, rgba(52, 224, 161, 0.07), transparent 60%),
+    var(--surface);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
+}
+
+.card h3 {
+  font-weight: 600;
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.card-feature h3 {
+  font-size: clamp(1.6rem, 3vw, 2.05rem);
+  max-width: 20ch;
+}
+
+.card p {
+  color: var(--text-dim);
+  margin: 0 0 1.25rem;
+  font-size: 0.97rem;
+}
+
+.turn {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--accent);
+  border: 1px solid var(--accent-line);
+  background: var(--accent-dim);
+  border-radius: 999px;
+  padding: 0.25rem 0.6rem;
+  white-space: nowrap;
+}
+
+.deliver {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.deliver li {
+  display: grid;
+  grid-template-columns: 14px 1fr;
+  gap: 0.6rem;
+  color: var(--text-dim);
+  font-size: 0.93rem;
+}
+
+.deliver li::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin-top: 0.45rem;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.example {
+  margin-top: auto;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--text-dim);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 0.85rem 1rem;
+  overflow-wrap: anywhere;
+}
+
+.example span {
+  display: block;
+  color: var(--muted);
+  margin-bottom: 0.2rem;
+}
+
+.bento-side {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  grid-column: 2;
+}
+
+.cases {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.case {
+  appearance: none;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.6rem;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+  min-height: 280px;
+}
+
+.case:hover {
+  border-color: var(--accent-line);
+}
+
+.case:hover .case-cta {
+  color: var(--accent);
+}
+
+.case-kind {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.case h3 {
+  font-weight: 600;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.case p {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 0.94rem;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: auto;
+}
+
+.chips span {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.2rem 0.5rem;
+}
+
+.case-cta {
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border);
+  transition: color 0.2s ease;
+}
+
+.process {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  counter-reset: none;
+}
+
+.process::before {
+  content: "";
+  position: absolute;
+  top: 19px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent-line), var(--border) 40%, var(--border));
+}
+
+.step {
+  position: relative;
+  padding-top: 3.5rem;
+}
+
+.step-num {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 39px;
+  height: 39px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: var(--accent);
+}
+
+.step h3 {
+  font-weight: 600;
+  font-size: 1.25rem;
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.015em;
+}
+
+.step p {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 0.95rem;
+  max-width: 34ch;
+}
+
+.contact {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: clamp(2.25rem, 6vw, 4rem);
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.contact::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(70% 90% at 100% 0%, rgba(52, 224, 161, 0.1), transparent 60%);
+  pointer-events: none;
+}
+
+.contact h2 {
+  max-width: 16ch;
+  position: relative;
+}
+
+.contact p {
+  color: var(--text-dim);
+  margin: 1rem 0 0;
+  max-width: 44ch;
+  position: relative;
+}
+
+.contact-actions {
+  position: relative;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.email-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--mono);
+  font-size: 0.92rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--bg);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.email-line span {
+  min-width: 0;
+}
+
+.copy-btn {
+  flex: none;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  padding: 0.35rem 0.6rem;
+  cursor: pointer;
+  color: var(--text-dim);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.copy-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent-line);
+}
+
+.contact-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  padding-block: 2rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+footer a {
+  color: var(--text-dim);
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: var(--accent);
+}
+
+dialog {
+  width: min(680px, calc(100% - 2rem));
+  max-height: calc(100dvh - 3rem);
+  padding: 0;
+  margin: auto;
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--text);
+  overflow: hidden;
+}
+
+dialog::backdrop {
+  background: rgba(3, 3, 5, 0.72);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.dialog-inner {
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+  overflow-y: auto;
+  max-height: calc(100dvh - 3rem);
+}
+
+.dialog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.dialog-head h3 {
+  font-weight: 600;
+  font-size: 1.6rem;
+  letter-spacing: -0.025em;
+  margin: 0.4rem 0 0;
+  line-height: 1.15;
+}
+
+.close {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  color: var(--text-dim);
+  font-size: 1.1rem;
+  line-height: 1;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.close:hover {
+  color: var(--accent);
+  border-color: var(--accent-line);
+}
+
+.dialog-block {
+  border-top: 1px solid var(--border);
+  padding-top: 1.1rem;
+  margin-top: 1.1rem;
+}
+
+.dialog-block h4 {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 0.8rem;
+  color: var(--accent);
+  margin: 0 0 0.5rem;
+}
+
+.dialog-block p {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 0.96rem;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  transform: translate(-50%, 20px);
+  opacity: 0;
+  pointer-events: none;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 0.92rem;
+  font-weight: 500;
+  padding: 0.7rem 1.1rem;
+  border-radius: 10px;
+  z-index: 100;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+html.js .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+html.js .reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 960px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cases {
+    grid-template-columns: 1fr;
+  }
+
+  .case {
+    min-height: 0;
+  }
+
+  .contact {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 800px) {
+  .bento {
+    grid-template-columns: 1fr;
+  }
+
+  .card-feature {
+    grid-row: auto;
+  }
+
+  .bento-side {
+    grid-column: auto;
+  }
+
+  .process {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .process::before {
+    display: none;
+  }
+
+  .step {
+    padding-top: 3.5rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .nav-links,
+  .nav-status {
+    display: none;
+  }
+
+  .nav-inner {
+    height: 58px;
+  }
+
+  .wrap {
+    width: min(1140px, 100% - 2rem);
+  }
+
+  .section-head {
+    margin-bottom: 2rem;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .cta-row {
+    flex-direction: column;
+  }
+
+  .hero-meta {
+    gap: 1rem 1.5rem;
+  }
+
+  .contact-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 1.4rem;
+  }
+
+  .card-feature {
+    padding: 1.6rem;
+  }
+
+  .code {
+    min-height: 0;
+  }
+
+  .term-body {
+    padding: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .pulse::after,
+  .tech-track {
+    animation: none;
+  }
+
+  .tech-track {
+    flex-wrap: wrap;
+    width: auto;
+    justify-content: center;
+  }
+
+  .tech-group[aria-hidden="true"] {
+    display: none;
+  }
+
+  html.js .reveal {
+    transform: none;
+    transition: opacity 0.3s ease;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand" aria-label="Bruno, back to top">
+      <span class="brand-mark">B</span>
+      <span>Bruno</span>
+    </a>
+    <div class="nav-right">
+      <span class="nav-status">
+        <span class="pulse" aria-hidden="true"></span>
+        Available for freelance work
+      </span>
+      <nav aria-label="Main">
+        <ul class="nav-links">
+          <li><a href="#work">Work</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-ghost btn-sm" href="https://github.com/Mateo-3005" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge">Software Engineering, UPC</span>
+        <h1>Clean C++ and web code that <span class="soft">actually works.</span></h1>
+        <p class="lead">I'm Bruno, a Software Engineering student at UPC. I work on C++, web fundamentals, and practical automation, turning messy bugs, repetitive spreadsheets, and half-finished pages into tested, readable work.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/Mateo-3005" target="_blank" rel="noopener">View GitHub</a>
+          <a class="btn btn-ghost" href="#work">See selected work</a>
+        </div>
+        <div class="hero-meta">
+          <div><strong>24–48h</strong>typical fix turnaround</div>
+          <div><strong>C++ · Web · Automation</strong>core focus</div>
+        </div>
+      </div>
+
+      <div class="terminal" role="region" aria-label="Code examples">
+        <div class="term-bar">
+          <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="tabs" role="tablist" aria-label="Choose an example">
+            <button class="tab" role="tab" aria-selected="true" aria-controls="term-panel" id="tab-cpp" data-key="cpp">cpp_fix.cpp</button>
+            <button class="tab" role="tab" aria-selected="false" aria-controls="term-panel" id="tab-html" data-key="html" tabindex="-1">landing_page.html</button>
+            <button class="tab" role="tab" aria-selected="false" aria-controls="term-panel" id="tab-sh" data-key="sh" tabindex="-1">status.sh</button>
+          </div>
+        </div>
+        <div class="term-body" id="term-panel" role="tabpanel" aria-labelledby="tab-cpp">
+          <pre class="code" id="code-view"></pre>
+          <pre class="term-output" id="output-view" aria-live="polite"></pre>
+        </div>
+        <div class="term-foot">
+          <span id="file-meta">cpp_fix.cpp · C++17</span>
+          <span>Output is simulated</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="tech" aria-label="Tech stack">
+    <div class="tech-track">
+      <div class="tech-group">
+        <span class="tech-item">C++</span>
+        <span class="tech-item">Visual Studio</span>
+        <span class="tech-item">HTML5</span>
+        <span class="tech-item">CSS3</span>
+        <span class="tech-item">JavaScript</span>
+        <span class="tech-item">Git</span>
+        <span class="tech-item">GitHub</span>
+        <span class="tech-item">Excel Automation</span>
+      </div>
+      <div class="tech-group" aria-hidden="true">
+        <span class="tech-item">C++</span>
+        <span class="tech-item">Visual Studio</span>
+        <span class="tech-item">HTML5</span>
+        <span class="tech-item">CSS3</span>
+        <span class="tech-item">JavaScript</span>
+        <span class="tech-item">Git</span>
+        <span class="tech-item">GitHub</span>
+        <span class="tech-item">Excel Automation</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="block" id="services">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Small, well-scoped work, done carefully.</h2>
+        <p>Clear communication and tested delivery matter more than big promises. Here is what I take on.</p>
+      </div>
+
+      <div class="bento">
+        <article class="card card-feature reveal">
+          <div class="card-top">
+            <span class="turn">24–48h</span>
+          </div>
+          <h3>Bug Fixes &amp; Small Scripts</h3>
+          <p>I trace the root cause, fix it, and walk you through what changed, so the code is easier to maintain after I leave.</p>
+          <ul class="deliver">
+            <li>Root-cause fix with the changed lines highlighted</li>
+            <li>Test cases or a reproducible example</li>
+            <li>Short written walkthrough you can keep</li>
+          </ul>
+          <div class="example">
+            <span>Example deliverable</span>
+            Null-pointer crash in a C++ linked-list traversal, fixed, tested with edge cases, and explained in plain language.
+          </div>
+        </article>
+
+        <div class="bento-side">
+          <article class="card reveal">
+            <div class="card-top">
+              <h3>Simple Landing Pages</h3>
+              <span class="turn">48–72h</span>
+            </div>
+            <p>Responsive single pages that load fast and read well on phones, built in plain HTML, CSS, and JavaScript.</p>
+            <ul class="deliver">
+              <li>Mobile-first layout, no framework needed</li>
+              <li>Contact section and accessible markup</li>
+            </ul>
+            <div class="example">
+              <span>Example deliverable</span>
+              One-file page with hero, features, and contact, ready to host.
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-top">
+              <h3>Formatting &amp; Basic Automation</h3>
+              <span class="turn">24h</span>
+            </div>
+            <p>Cleaning data, standardizing formats, and automating repetitive steps so hours of manual work take minutes.</p>
+            <ul class="deliver">
+              <li>Excel formatting and recalculated totals</li>
+              <li>Scripts you can rerun on new files</li>
+            </ul>
+            <div class="example">
+              <span>Example deliverable</span>
+              Monthly sales file cleaned, formatted, and summarized by a script you can rerun.
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="work">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Selected work.</h2>
+        <p>Three student projects that show how I approach logic, interfaces, and automation. Open any one for the details.</p>
+      </div>
+
+      <div class="cases">
+        <button class="case reveal" type="button" data-case="0">
+          <span class="case-kind">C++ · console app</span>
+          <h3>Logic Puzzle Solver</h3>
+          <p>A console program that reads a set of logical constraints and finds every consistent assignment.</p>
+          <div class="chips"><span>C++17</span><span>STL</span><span>Visual Studio</span></div>
+          <span class="case-cta">Read details</span>
+        </button>
+
+        <button class="case reveal" type="button" data-case="1">
+          <span class="case-kind">Web · template</span>
+          <h3>Launch Page Template</h3>
+          <p>A responsive, single-file landing page template with reusable sections and a clean dark theme.</p>
+          <div class="chips"><span>HTML5</span><span>CSS3</span><span>JavaScript</span></div>
+          <span class="case-cta">Read details</span>
+        </button>
+
+        <button class="case reveal" type="button" data-case="2">
+          <span class="case-kind">Automation · data</span>
+          <h3>Sheet Cleaner</h3>
+          <p>A script that standardizes columns, removes duplicate rows, and applies consistent Excel formatting.</p>
+          <div class="chips"><span>Python</span><span>openpyxl</span><span>Excel</span></div>
+          <span class="case-cta">Read details</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="process">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>How a project runs.</h2>
+        <p>Three steps, with you informed at every one.</p>
+      </div>
+      <div class="process">
+        <div class="step reveal">
+          <span class="step-num">01</span>
+          <h3>Send the problem</h3>
+          <p>Share the code, file, or page, plus what you expected and what happened instead.</p>
+        </div>
+        <div class="step reveal">
+          <span class="step-num">02</span>
+          <h3>Clean fix &amp; walkthrough</h3>
+          <p>I reproduce the issue, fix it, and explain the change so you can follow it.</p>
+        </div>
+        <div class="step reveal">
+          <span class="step-num">03</span>
+          <h3>Tested delivery</h3>
+          <p>You receive working code with the checks I ran and notes for next time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="wrap">
+      <div class="contact reveal">
+        <div>
+          <h2>Got a bug, a page, or a messy spreadsheet?</h2>
+          <p>Send a short description and I'll reply within a day or two with a clear plan and estimate.</p>
+        </div>
+        <div class="contact-actions">
+          <div class="email-line">
+            <span>bruno@example.com</span>
+            <button class="copy-btn" type="button" id="copy-email">Copy</button>
+          </div>
+          <div class="contact-buttons">
+            <a class="btn btn-primary" href="mailto:bruno@example.com">Email me</a>
+            <a class="btn btn-ghost" href="https://github.com/Mateo-3005" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>&copy; <span id="year"></span> Bruno · Software Engineering, UPC</span>
+    <a href="https://github.com/Mateo-3005" target="_blank" rel="noopener">github.com/Mateo-3005</a>
+  </div>
+</footer>
+
+<dialog id="case-dialog" aria-labelledby="case-title">
+  <div class="dialog-inner">
+    <div class="dialog-head">
+      <div>
+        <span class="case-kind" id="case-kind"></span>
+        <h3 id="case-title"></h3>
+      </div>
+      <button class="close" type="button" id="case-close" aria-label="Close details">&times;</button>
+    </div>
+    <div class="chips" id="case-chips"></div>
+    <div class="dialog-block">
+      <h4>The problem</h4>
+      <p id="case-problem"></p>
+    </div>
+    <div class="dialog-block">
+      <h4>What I built</h4>
+      <p id="case-built"></p>
+    </div>
+    <div class="dialog-block">
+      <h4>Outcome</h4>
+      <p id="case-result"></p>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite">Copied to clipboard!</div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add("js");
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  var samples = {
+    cpp: {
+      file: "cpp_fix.cpp · C++17",
+      code: "#include <iostream>\n#include <vector>\n\nint sumEvens(const std::vector<int>& values) {\n    int total = 0;\n    for (int v : values) {\n        if (v % 2 == 0) total += v;\n    }\n    return total;\n}\n\nint main() {\n    std::vector<int> data = {3, 8, 5, 12};\n    std::cout << \"Even sum: \" << sumEvens(data) << '\\n';\n}",
+      output: "Even sum: 20"
+    },
+    html: {
+      file: "landing_page.html · HTML5",
+      code: "<section class=\"hero\">\n  <h1>Launch faster.</h1>\n  <p>A clean page that reads well on any screen.</p>\n  <a class=\"btn\" href=\"#contact\">Get started</a>\n</section>",
+      output: "Rendered 1 section, 1 heading, 1 button.\nPreview at 390px width: no horizontal overflow."
+    },
+    sh: {
+      file: "status.sh · Bash",
+      code: "#!/usr/bin/env bash\nset -euo pipefail\n\nfor repo in cpp-practice web-lab; do\n  if git -C \"$repo\" diff --quiet; then\n    echo \"$repo: clean\"\n  else\n    echo \"$repo: changes pending\"\n  fi\ndone",
+      output: "cpp-practice: clean\nweb-lab: changes pending"
+    }
+  };
+
+  var codeView = document.getElementById("code-view");
+  var outputView = document.getElementById("output-view");
+  var fileMeta = document.getElementById("file-meta");
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  var panel = document.getElementById("term-panel");
+
+  function show(key) {
+    var s = samples[key];
+    codeView.textContent = s.code;
+    outputView.textContent = s.output;
+    fileMeta.textContent = s.file;
+    tabs.forEach(function (t) {
+      var active = t.getAttribute("data-key") === key;
+      t.setAttribute("aria-selected", active ? "true" : "false");
+      t.tabIndex = active ? 0 : -1;
+      if (active) panel.setAttribute("aria-labelledby", t.id);
+    });
+  }
+
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { show(t.getAttribute("data-key")); });
+    t.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        var next = e.key === "ArrowRight" ? (i + 1) % tabs.length : (i - 1 + tabs.length) % tabs.length;
+        tabs[next].focus();
+        show(tabs[next].getAttribute("data-key"));
+      }
+    });
+  });
+  show("cpp");
+
+  var cases = [
+    {
+      kind: "C++ · console app",
+      title: "Logic Puzzle Solver",
+      chips: ["C++17", "STL", "Visual Studio"],
+      problem: "Logic puzzles with several interacting rules are tedious to check by hand, and it is easy to miss a valid combination.",
+      built: "A console program that reads a list of constraints, tries every assignment with simple pruning, and prints each consistent solution with a short explanation of which rule ruled out the others.",
+      result: "Solves the classic houses-and-pets puzzle in under a second and was used as a practice project for recursion and STL containers."
+    },
+    {
+      kind: "Web · template",
+      title: "Launch Page Template",
+      chips: ["HTML5", "CSS3", "JavaScript"],
+      problem: "Starting every landing page from scratch wastes time, and most templates are heavy, unclear, or hard to adapt.",
+      built: "A single-file responsive template with a hero, feature grid, and contact section. Colors and fonts live in one block of CSS variables, and the layout adapts from phones to wide screens without a framework.",
+      result: "Easy to reuse for a new project in under an hour, with clean markup and no external dependencies beyond the font files."
+    },
+    {
+      kind: "Automation · data",
+      title: "Sheet Cleaner",
+      chips: ["Python", "openpyxl", "Excel"],
+      problem: "Exported spreadsheets often arrive with inconsistent headers, duplicate rows, and mixed date formats that take hours to fix manually.",
+      built: "A script that standardizes column names, removes exact duplicate rows, converts dates to one format, and applies consistent number formatting and header styling to the workbook.",
+      result: "Turns a messy export into a clean, formatted workbook in seconds, and it can be rerun on every new file."
+    }
+  ];
+
+  var dialog = document.getElementById("case-dialog");
+  var caseKind = document.getElementById("case-kind");
+  var caseTitle = document.getElementById("case-title");
+  var caseChips = document.getElementById("case-chips");
+  var caseProblem = document.getElementById("case-problem");
+  var caseBuilt = document.getElementById("case-built");
+  var caseResult = document.getElementById("case-result");
+  var lastTrigger = null;
+
+  function openCase(index) {
+    var c = cases[index];
+    caseKind.textContent = c.kind;
+    caseTitle.textContent = c.title;
+    caseProblem.textContent = c.problem;
+    caseBuilt.textContent = c.built;
+    caseResult.textContent = c.result;
+    caseChips.textContent = "";
+    c.chips.forEach(function (label) {
+      var span = document.createElement("span");
+      span.textContent = label;
+      caseChips.appendChild(span);
+    });
+    lastTrigger = document.activeElement;
+    dialog.showModal();
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll(".case"), function (btn) {
+    btn.addEventListener("click", function () {
+      openCase(parseInt(btn.getAttribute("data-case"), 10));
+    });
+  });
+
+  document.getElementById("case-close").addEventListener("click", function () {
+    dialog.close();
+  });
+
+  dialog.addEventListener("click", function (e) {
+    if (e.target === dialog) dialog.close();
+  });
+
+  dialog.addEventListener("close", function () {
+    if (lastTrigger && typeof lastTrigger.focus === "function") lastTrigger.focus();
+  });
+
+  var toast = document.getElementById("toast");
+  var toastTimer = null;
+
+  function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toast.classList.remove("show");
+    }, 2200);
+  }
+
+  var email = "bruno@example.com";
+  var copyBtn = document.getElementById("copy-email");
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  copyBtn.addEventListener("click", function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(function () {
+        showToast("Copied to clipboard!");
+      }, function () {
+        if (fallbackCopy(email)) showToast("Copied to clipboard!");
+        else showToast("Couldn't copy. Select the address instead.");
+      });
+    } else if (fallbackCopy(email)) {
+      showToast("Copied to clipboard!");
+    } else {
+      showToast("Couldn't copy. Select the address instead.");
+    }
+  });
+
+  var reveals = document.querySelectorAll(".reveal");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if ("IntersectionObserver" in window && !reduce) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    Array.prototype.forEach.call(reveals, function (el, i) {
+      el.style.transitionDelay = (i % 3) * 70 + "ms";
+      io.observe(el);
+    });
+  } else {
+    Array.prototype.forEach.call(reveals, function (el) {
+      el.classList.add("in");
+    });
+  }
+})();
+</script>
+</body>
+</html>
